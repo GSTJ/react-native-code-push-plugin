@@ -17,7 +17,8 @@ minimumReleaseAgeExclude:
   - basic-ftp@6.2.5
   - zod@4.6.7
   - minimatch@11.0.4
-  - glob@14.0.3
+  - cross-spawn@7.1.0
+  - glob@14.0.6
   - jest@30.5.2
   - babel-jest@30.5.2
   # Security fix, a few hours short of the 14-day window.
@@ -70,6 +71,7 @@ minimumReleaseAgeExclude:
 # no other home, so this file carries the old Yarn pins and scoped security
 # fixes. Yarn's `**/a/b` globs become pnpm's `a>b` selectors.
 overrides:
+  cross-spawn@>=7 <7.1.0: 7.1.0
   # Dependabot: source-map-js <1.2.2, compression <1.8.2, tinypool <2.1.2 (dev-only tooling).
   source-map-js@<1.2.2: ^1.2.2
   compression@<1.8.2: ^1.8.2
@@ -98,7 +100,7 @@ overrides:
   basic-ftp@<6.2.1: 6.2.5
   zod@<4.6.6: 4.6.7
   minimatch@<11.0.1: 11.0.4
-  glob@>=9 <14.0.2: 14.0.3
+  glob@>=9 <14.0.6: 14.0.6
   test-exclude@<7: 7.0.2
 patchedDependencies:
   deepmerge@4.3.1: patches/deepmerge@4.3.1.patch
