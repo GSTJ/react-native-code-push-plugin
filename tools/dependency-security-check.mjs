@@ -350,7 +350,7 @@ try {
 } finally {
   rmSync(configProject, { recursive: true, force: true });
 }
-const mmPackage = packageFrom(packageInStore("glob", "14.0.3"), "minimatch");
+const mmPackage = packageFrom(packageInStore("glob", "7.2.3"), "minimatch");
 const mm = requireFrom(mmPackage)("minimatch");
 assert.equal(typeof mm, "function");
 assert.equal(mm("src/index.ts", "**/*.ts"), true);
@@ -367,7 +367,7 @@ const probe = spawnSync(
   { timeout: 3000 },
 );
 assert.equal(probe.status, 0, probe.stderr?.toString());
-const globPackage = packageInStore("glob", "14.0.3");
+const globPackage = packageInStore("glob", "14.0.6");
 const glob = requireFrom(globPackage)("glob");
 assert.ok(glob.globSync("src/**/*.ts").includes("src/index.ts"));
 const controller = new AbortController();
@@ -426,4 +426,54 @@ const ftpProbe = spawnSync(
 assert.equal(ftpProbe.status, 0, ftpProbe.stderr?.toString());
 console.log(
   "Security migrations passed: deepmerge prototype controls, callable/named minimatch, bounded patterns, glob cancellation, Zod size gates and Expo schemas, FTP parser.",
+);
+
+// Ignore matchers must honor the caller's expansion limit.
+const boundedIgnore = new glob.Ignore(["{a,b}{c,d}{e,f}"], {
+  braceExpandMax: 4,
+});
+assert.equal(boundedIgnore.mmopts.braceExpandMax, 4);
+assert.ok(
+  boundedIgnore.relative.every((matcher) => matcher.globSet.length <= 4),
+);
+assert.ok(
+  glob
+    .globSync("src/**/*.ts", { ignore: "**/__tests__/**" })
+    .includes("src/index.ts"),
+);
+const crossSpawnPackage = packageInStore("cross-spawn", "7.1.0");
+const crossSpawn = requireFrom(crossSpawnPackage)("cross-spawn");
+const spawned = crossSpawn.sync(
+  process.execPath,
+  ["-e", "process.stdout.write(process.argv[1])", "safe argument"],
+  { encoding: "utf8" },
+);
+assert.equal(spawned.status, 0);
+assert.equal(spawned.stdout, "safe argument");
+// Exercise the installed Windows parser on this host. This does not execute cmd.exe.
+const windowsParserPath = join(dirname(crossSpawnPackage), "lib/parse.js");
+const windowsParserProbe = spawnSync(
+  process.execPath,
+  [
+    "-e",
+    `
+  const assert = require('node:assert/strict');
+  Object.defineProperty(process, 'platform', { value: 'win32' });
+  const parse = require(${JSON.stringify(windowsParserPath)});
+  for (const command of ['tool.cmd', 'tool.cmd. ', 'tool.bat']) {
+    const parsed = parse(command, ['safe argument', '%PATH%', '!PATH!']);
+    assert.deepEqual(parsed.args.slice(0, 5), ['/d', '/e:on', '/v:off', '/s', '/c']);
+    assert.ok(parsed.args[5].includes('%%cd:~,%PATH%%cd:~,%'));
+    for (const charCode of [13, 10]) {
+      const arg = 'line' + String.fromCharCode(charCode) + 'break';
+      assert.throws(() => parse(command, [arg]), TypeError);
+    }
+  }
+`,
+  ],
+  { encoding: "utf8", timeout: 3000 },
+);
+assert.equal(windowsParserProbe.status, 0, windowsParserProbe.stderr);
+console.log(
+  "glob ignore expansion limits and cross-spawn runtime/Windows parser checks passed (no Windows execution).",
 );
