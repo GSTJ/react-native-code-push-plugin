@@ -477,3 +477,63 @@ assert.equal(windowsParserProbe.status, 0, windowsParserProbe.stderr);
 console.log(
   "glob ignore expansion limits and cross-spawn runtime/Windows parser checks passed (no Windows execution).",
 );
+
+// GHSA-cf2h-pxjq-68xw: compiling long wildcard paths must stay bounded.
+assert.equal(versionAt(mmPackage), "11.0.9");
+const wildcardProbe = spawnSync(
+  process.execPath,
+  [
+    "-e",
+    `const mm = require(${JSON.stringify(dirname(mmPackage))}); new mm.Minimatch(Array(16000).fill("*").join("/"));`,
+  ],
+  { timeout: 3000 },
+);
+assert.equal(wildcardProbe.status, 0, wildcardProbe.stderr?.toString());
+console.log(
+  "minimatch 11.0.9 compiled a 16000-part wildcard path within 3 seconds.",
+);
+
+// GHSA-37g9-w4hg-h9qr: exercise real socket writes and the installed ping handler.
+await Promise.all(
+  ["7.5.14", "8.23.0"].map(async (version) => {
+    const wsPackage = packageInStore("ws", version);
+    assert.equal(versionAt(wsPackage), version);
+    const WebSocket = requireFrom(wsPackage)("ws");
+    const wss = new WebSocket.Server({ host: "127.0.0.1", port: 0 });
+    await new Promise((resolve) => {
+      wss.once("listening", resolve);
+    });
+    const connected = new Promise((resolve) => {
+      wss.once("connection", resolve);
+    });
+    const client = new WebSocket(`ws://127.0.0.1:${wss.address().port}`);
+    const serverClient = await connected;
+    await new Promise((resolve) => {
+      client.once("open", resolve);
+    });
+    try {
+      const message = new Promise((resolve) => {
+        client.once("message", resolve);
+      });
+      serverClient.send("ordinary socket traffic");
+      const received = await message;
+      assert.equal(received.toString(), "ordinary socket traffic");
+      assert.equal(serverClient._maxPendingAutoPongs, 60);
+      // A single receive turn can deliver many ping events before writes finish.
+      for (let i = 0; i < 61; i++) {
+        serverClient._receiver.emit("ping", Buffer.alloc(125));
+      }
+      assert.notEqual(serverClient.readyState, WebSocket.OPEN);
+      assert.equal(serverClient._pendingAutoPongs, 60);
+      console.log(
+        `ws ${version}: normal traffic passed; ping burst terminated at 60 pending pongs.`,
+      );
+    } finally {
+      serverClient.terminate();
+      client.terminate();
+      await new Promise((resolve) => {
+        wss.close(resolve);
+      });
+    }
+  }),
+);

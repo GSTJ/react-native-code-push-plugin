@@ -22,14 +22,16 @@ overrides:
   undici@>=7.0.0 <7.30.1: 7.30.1
   basic-ftp@<6.2.1: 6.2.5
   zod@<4.6.6: 4.6.7
-  minimatch@<11.0.1: 11.0.4
+  minimatch@<=11.0.6: 11.0.9
+  ws@>=7 <7.5.14: 7.5.14
+  ws@>=8 <8.23.0: 8.23.0
   glob@>=9 <14.0.6: 14.0.6
   test-exclude@<7: 7.0.2
 
 patchedDependencies:
   deepmerge@4.3.1: 9dee383ecd9fc08834a10802fd43859e281c879e1289e86ff3b0f0dfa345cbf6
   image-size@1.2.1: 47b9dd91145f35c3b5349ad9fb3775bac13fc02d305a711a31b69cf285982eef
-  minimatch@11.0.4: db261fb6f628df9732ee9a993e0ca9b577aa8de438da9fabf992bc1b334ec1e3
+  minimatch@11.0.9: 4b63d8086e0a091ab7134ab1c67a72bff9776a352f8b94f590284cb9d7431857
 
 importers:
 
@@ -703,7 +705,7 @@ packages:
   '@expo/ws-tunnel@2.0.0':
     resolution: {integrity: sha512-j+JfTRdCk820J9dU0sA2SqshQIKFOMo7ED84w9MJFcebfbNQgsLztEY/SABDkGnjatrW4xGqnUhVRxSBVyCkXw==}
     peerDependencies:
-      ws: ^8.0.0
+      ws: 8.23.0
 
   '@expo/xcpretty@4.4.4':
     resolution: {integrity: sha512-4aQzz9vgxcNXFfo/iyNgDDYfsU5XGKKxWxZopw0cVotHiW+U8IJbIxMaxsINs6bHhtkG3StKNPcOrn3eBuxKPw==}
@@ -855,9 +857,6 @@ packages:
     peerDependenciesMeta:
       '@types/node':
         optional: true
-
-  '@isaacs/nonrecursive-glob-match@1.0.3':
-    resolution: {integrity: sha512-SI7kyKHq4XXDRozw+r9GlRZkia1ZkFrpLW98r2IC2Bpr8YkFGE3fvjzmxCG0x78A++69HmDNrDvSMYBZmHGpKA==}
 
   '@isaacs/nonrecursive-glob-match@1.1.0':
     resolution: {integrity: sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==}
@@ -3235,10 +3234,6 @@ packages:
     resolution: {integrity: sha512-VP79XUPxV2CigYP3jWwAUFSku2aKqBH7uTAapFWCBqutsbmDo96KY5o8uh6U+/YSIn5OxJnXp73beVkpqMIGhA==}
     engines: {node: '>=18'}
 
-  minimatch@11.0.4:
-    resolution: {integrity: sha512-/UJ1dEoVQTjPNDh6SGlUo+ueLMmoHTas4q+8yaAR/5t6nLAIiBDJtoYUh20IYleix7ehiQkgczb84PE3uzHkxg==}
-    engines: {node: 20 || >=22}
-
   minimatch@11.0.9:
     resolution: {integrity: sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==}
     engines: {node: 20 || >=22}
@@ -4108,8 +4103,8 @@ packages:
     resolution: {integrity: sha512-+QU2zd6OTD8XWIJCbffaiQeH9U73qIqafo1x6V1snCWYGJf6cVE0cDR4D8xRzcEnfI21IFrUPzPGtcPf8AC+Rw==}
     engines: {node: ^14.17.0 || ^16.13.0 || >=18.0.0}
 
-  ws@7.5.13:
-    resolution: {integrity: sha512-rsKI6xDBFVf4r/x8XyChGK04QR/XHroxs/jUcoWvtEZM8TPU/X/uIY9B1CsSzYws9ZJb/6bbBu7dPhFW00CAoA==}
+  ws@7.5.14:
+    resolution: {integrity: sha512-u9Oi2nQ8SZnTUAf6spLLKF5TyqoG3Nbbrd4ai6Sjo4P24bycDewhQqtNMIg4bFpnpH/TD4qk4IuAVhT0HIIqug==}
     engines: {node: '>=8.3.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -4120,8 +4115,8 @@ packages:
       utf-8-validate:
         optional: true
 
-  ws@8.21.1:
-    resolution: {integrity: sha512-+0NTnW77fFN/DjQi6k/Sq/Yvk4Sgajw7urW8V+asjXnRgDs9gyGkdb7EzgfhA4goXsRIZKE28fzIXBHEzhuiWw==}
+  ws@8.23.0:
+    resolution: {integrity: sha512-wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -4749,7 +4744,7 @@ snapshots:
       ignore: 5.3.2
       import-fresh: 3.3.1
       js-yaml: 4.3.2
-      minimatch: 11.0.4(patch_hash=db261fb6f628df9732ee9a993e0ca9b577aa8de438da9fabf992bc1b334ec1e3)
+      minimatch: 11.0.9(patch_hash=4b63d8086e0a091ab7134ab1c67a72bff9776a352f8b94f590284cb9d7431857)
       strip-json-comments: 3.1.1
     transitivePeerDependencies:
       - supports-color
@@ -4778,7 +4773,7 @@ snapshots:
       '@expo/router-server': 57.0.4(expo-constants@57.0.7(expo@57.0.8)(react-native@0.86.0(@babel/core@7.29.7(supports-color@8.1.1))(@types/react@19.2.17)(react@18.3.1)(supports-color@8.1.1))(supports-color@8.1.1))(expo-font@57.0.1(expo@57.0.8)(react-native@0.86.0(@babel/core@7.29.7(supports-color@8.1.1))(@types/react@19.2.17)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(expo-server@57.0.1)(expo@57.0.8)(react@18.3.1)(supports-color@8.1.1)
       '@expo/schema-utils': 57.0.2
       '@expo/spawn-async': 1.8.0
-      '@expo/ws-tunnel': 2.0.0(ws@8.21.1)
+      '@expo/ws-tunnel': 2.0.0(ws@8.23.0)
       '@expo/xcpretty': 4.4.4
       '@react-native/dev-middleware': 0.86.0(supports-color@8.1.1)
       accepts: 1.3.8
@@ -4815,7 +4810,7 @@ snapshots:
       terminal-link: 2.1.1
       toqr: 0.1.1
       wrap-ansi: 7.0.0
-      ws: 8.21.1
+      ws: 8.23.0
       zod: 4.6.7
     optionalDependencies:
       react-native: 0.86.0(@babel/core@7.29.7(supports-color@8.1.1))(@types/react@19.2.17)(react@18.3.1)(supports-color@8.1.1)
@@ -4913,7 +4908,7 @@ snapshots:
       getenv: 2.0.0
       glob: 14.0.6
       ignore: 5.3.2
-      minimatch: 11.0.4(patch_hash=db261fb6f628df9732ee9a993e0ca9b577aa8de438da9fabf992bc1b334ec1e3)
+      minimatch: 11.0.9(patch_hash=4b63d8086e0a091ab7134ab1c67a72bff9776a352f8b94f590284cb9d7431857)
       resolve-from: 5.0.0
       semver: 7.8.5
     transitivePeerDependencies:
@@ -5092,9 +5087,9 @@ snapshots:
 
   '@expo/sudo-prompt@9.3.2': {}
 
-  '@expo/ws-tunnel@2.0.0(ws@8.21.1)':
+  '@expo/ws-tunnel@2.0.0(ws@8.23.0)':
     dependencies:
-      ws: 8.21.1
+      ws: 8.23.0
 
   '@expo/xcpretty@4.4.4':
     dependencies:
@@ -5106,7 +5101,7 @@ snapshots:
     dependencies:
       '@humanwhocodes/object-schema': 2.0.3
       debug: 4.4.3(supports-color@8.1.1)
-      minimatch: 11.0.4(patch_hash=db261fb6f628df9732ee9a993e0ca9b577aa8de438da9fabf992bc1b334ec1e3)
+      minimatch: 11.0.9(patch_hash=4b63d8086e0a091ab7134ab1c67a72bff9776a352f8b94f590284cb9d7431857)
     transitivePeerDependencies:
       - supports-color
 
@@ -5232,8 +5227,6 @@ snapshots:
   '@inquirer/type@4.0.7(@types/node@24.13.3)':
     optionalDependencies:
       '@types/node': 24.13.3
-
-  '@isaacs/nonrecursive-glob-match@1.0.3': {}
 
   '@isaacs/nonrecursive-glob-match@1.1.0': {}
 
@@ -5778,7 +5771,7 @@ snapshots:
       nullthrows: 1.1.1
       open: 7.4.2
       serve-static: 1.16.3(supports-color@8.1.1)
-      ws: 7.5.13
+      ws: 7.5.14
     transitivePeerDependencies:
       - bufferutil
       - supports-color
@@ -5840,7 +5833,7 @@ snapshots:
 
   '@ts-morph/common@0.29.0':
     dependencies:
-      minimatch: 11.0.4(patch_hash=db261fb6f628df9732ee9a993e0ca9b577aa8de438da9fabf992bc1b334ec1e3)
+      minimatch: 11.0.9(patch_hash=4b63d8086e0a091ab7134ab1c67a72bff9776a352f8b94f590284cb9d7431857)
       path-browserify: 1.0.1
       tinyglobby: 0.2.17
 
@@ -6638,7 +6631,7 @@ snapshots:
       json-stable-stringify-without-jsonify: 1.0.1
       levn: 0.4.1
       lodash.merge: 4.6.2
-      minimatch: 11.0.4(patch_hash=db261fb6f628df9732ee9a993e0ca9b577aa8de438da9fabf992bc1b334ec1e3)
+      minimatch: 11.0.9(patch_hash=4b63d8086e0a091ab7134ab1c67a72bff9776a352f8b94f590284cb9d7431857)
       natural-compare: 1.4.0
       optionator: 0.9.4
       strip-ansi: 6.0.1
@@ -6919,7 +6912,7 @@ snapshots:
 
   glob@14.0.6:
     dependencies:
-      minimatch: 11.0.9
+      minimatch: 11.0.9(patch_hash=4b63d8086e0a091ab7134ab1c67a72bff9776a352f8b94f590284cb9d7431857)
       minipass: 7.1.3
       path-scurry: 3.0.0
 
@@ -6928,7 +6921,7 @@ snapshots:
       fs.realpath: 1.0.0
       inflight: 1.0.6
       inherits: 2.0.4
-      minimatch: 11.0.4(patch_hash=db261fb6f628df9732ee9a993e0ca9b577aa8de438da9fabf992bc1b334ec1e3)
+      minimatch: 11.0.9(patch_hash=4b63d8086e0a091ab7134ab1c67a72bff9776a352f8b94f590284cb9d7431857)
       once: 1.4.0
       path-is-absolute: 1.0.1
 
@@ -7821,7 +7814,7 @@ snapshots:
       serialize-error: 2.1.0
       source-map: 0.5.7
       throat: 5.0.0
-      ws: 7.5.13
+      ws: 7.5.14
       yargs: 17.7.3
     transitivePeerDependencies:
       - bufferutil
@@ -7853,12 +7846,7 @@ snapshots:
 
   mimic-function@5.0.1: {}
 
-  minimatch@11.0.4(patch_hash=db261fb6f628df9732ee9a993e0ca9b577aa8de438da9fabf992bc1b334ec1e3):
-    dependencies:
-      '@isaacs/nonrecursive-glob-match': 1.0.3
-      brace-expansion: 5.0.12
-
-  minimatch@11.0.9:
+  minimatch@11.0.9(patch_hash=4b63d8086e0a091ab7134ab1c67a72bff9776a352f8b94f590284cb9d7431857):
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.0
       brace-expansion: 5.0.12
@@ -8231,7 +8219,7 @@ snapshots:
   react-devtools-core@6.1.5:
     dependencies:
       shell-quote: 1.11.0
-      ws: 7.5.13
+      ws: 7.5.14
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -8273,7 +8261,7 @@ snapshots:
       stacktrace-parser: 0.1.11
       tinyglobby: 0.2.17
       whatwg-fetch: 3.6.20
-      ws: 7.5.13
+      ws: 7.5.14
       yargs: 17.7.3
     optionalDependencies:
       '@types/react': 19.2.17
@@ -8587,7 +8575,7 @@ snapshots:
     dependencies:
       '@istanbuljs/schema': 0.1.6
       glob: 14.0.6
-      minimatch: 11.0.4(patch_hash=db261fb6f628df9732ee9a993e0ca9b577aa8de438da9fabf992bc1b334ec1e3)
+      minimatch: 11.0.9(patch_hash=4b63d8086e0a091ab7134ab1c67a72bff9776a352f8b94f590284cb9d7431857)
 
   text-table@0.2.0: {}
 
@@ -8750,9 +8738,9 @@ snapshots:
       imurmurhash: 0.1.4
       signal-exit: 4.1.0
 
-  ws@7.5.13: {}
+  ws@7.5.14: {}
 
-  ws@8.21.1: {}
+  ws@8.23.0: {}
 
   wsl-utils@0.3.1:
     dependencies:
