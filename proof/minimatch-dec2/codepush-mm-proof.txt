@@ -1,0 +1,25 @@
+BEFORE
+minimatch@11.0.9_patch_hash=4b63d8086e0a091ab7134ab1c67a72bff9776a352f8b94f590284cb9d7431857 [false,true,true]
+exit 1
+AFTER
+minimatch@11.0.10_patch_hash=4b63d8086e0a091ab7134ab1c67a72bff9776a352f8b94f590284cb9d7431857 [false,false,false]
+exit 0
+
+Jest
+
+Test Suites: 9 passed, 9 total
+Tests:       80 passed, 80 total
+Snapshots:   0 total
+Time:        0.371 s
+Ran all test suites.
+
+
+Packed consumer
+PASS: packed plugin entry registered Android and iOS mods
+PASS: iOS Info.plist received server URL and deployment key
+PASS: Android strings received deployment key
+
+
+Local lint, format, typecheck, build, changelog, frozen install: PASS
+Security high gate: PASS (2 existing patched image-size exemptions; low node-forge and moderate terser remain).
+Local source and package evidence only. No device or npm publication proof.

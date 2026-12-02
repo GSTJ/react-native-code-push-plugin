@@ -1,0 +1,10 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const store = path.join(process.argv[2], 'node_modules/.pnpm');
+const entry = fs.readdirSync(store).find(x => /^minimatch@11\./.test(x));
+const mm = require(path.join(store, entry, 'node_modules/minimatch'));
+const options = JSON.parse('{"__proto__":{"nocase":true}}');
+const results = [new mm.Minimatch('own-proto-key', options).match('OWN-PROTO-KEY'), mm('OWN-PROTO-KEY', 'own-proto-key', options), mm('OWN-PROTO-KEY', 'own-proto-key')];
+console.log(entry, JSON.stringify(results));
+assert.deepEqual(results, [false, false, false]);
