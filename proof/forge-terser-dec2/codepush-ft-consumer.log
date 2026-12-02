@@ -1,0 +1,3 @@
+PASS: packed plugin entry registered Android and iOS mods
+PASS: iOS Info.plist received server URL and deployment key
+PASS: Android strings received deployment key

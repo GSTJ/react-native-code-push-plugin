@@ -1,0 +1,36 @@
+$ node tools/dependency-security-check.mjs && node tools/release-check.mjs && jest --watchman=false --runInBand
+undici 7.30.1 rejected excessive content encodings without crashing.
+Dependency security checks passed for @xmldom/xmldom, js-yaml, nanoid and image-size.
+Expo config merge rejected prototype poisoning and preserved safe values.
+minimatch rejected own-prototype cache poisoning and preserved explicit nocase.
+Security migrations passed: deepmerge prototype controls, callable/named minimatch, bounded patterns, glob cancellation, Zod size gates and Expo schemas, FTP parser.
+glob ignore expansion limits and cross-spawn runtime/Windows parser checks passed (no Windows execution).
+minimatch 11.0.10 compiled a 16000-part wildcard path within 3 seconds.
+ws 7.5.14: normal traffic passed; ping burst terminated at 60 pending pongs.
+ws 8.23.0: normal traffic passed; ping burst terminated at 60 pending pongs.
+Expo signing rejects RSA version 1 and verifies valid signatures; Metro Terser honors source-content opt-in.
+│  No config files with names ["lefthook" ".lefthook" ".config/lefthook"] have been found in "/private/var/folders/_k/bw14_lm517v7c65ggwq0b7gr0000gn/T/code-push-release-check-B7Vw34"
+│  No config files with names ["lefthook" ".lefthook" ".config/lefthook"] have been found in "/private/var/folders/_k/bw14_lm517v7c65ggwq0b7gr0000gn/T/code-push-release-check-B7Vw34"
+Release plan passed: chore: maintain tooling -> skip
+│  No config files with names ["lefthook" ".lefthook" ".config/lefthook"] have been found in "/private/var/folders/_k/bw14_lm517v7c65ggwq0b7gr0000gn/T/code-push-release-check-h4GWT3"
+│  No config files with names ["lefthook" ".lefthook" ".config/lefthook"] have been found in "/private/var/folders/_k/bw14_lm517v7c65ggwq0b7gr0000gn/T/code-push-release-check-h4GWT3"
+Release plan passed: build(deps): patch tooling -> 2.0.2
+│  No config files with names ["lefthook" ".lefthook" ".config/lefthook"] have been found in "/private/var/folders/_k/bw14_lm517v7c65ggwq0b7gr0000gn/T/code-push-release-check-gNGzlq"
+│  No config files with names ["lefthook" ".lefthook" ".config/lefthook"] have been found in "/private/var/folders/_k/bw14_lm517v7c65ggwq0b7gr0000gn/T/code-push-release-check-gNGzlq"
+Release plan passed: fix: correct plugin -> 2.0.2
+│  No config files with names ["lefthook" ".lefthook" ".config/lefthook"] have been found in "/private/var/folders/_k/bw14_lm517v7c65ggwq0b7gr0000gn/T/code-push-release-check-1tCzzQ"
+│  No config files with names ["lefthook" ".lefthook" ".config/lefthook"] have been found in "/private/var/folders/_k/bw14_lm517v7c65ggwq0b7gr0000gn/T/code-push-release-check-1tCzzQ"
+Release plan passed: feat: add option -> 2.1.0
+│  No config files with names ["lefthook" ".lefthook" ".config/lefthook"] have been found in "/private/var/folders/_k/bw14_lm517v7c65ggwq0b7gr0000gn/T/code-push-release-check-1vA2eh"
+│  No config files with names ["lefthook" ".lefthook" ".config/lefthook"] have been found in "/private/var/folders/_k/bw14_lm517v7c65ggwq0b7gr0000gn/T/code-push-release-check-1vA2eh"
+Release plan passed: ci!: change contract -> 3.0.0
+│  No config files with names ["lefthook" ".lefthook" ".config/lefthook"] have been found in "/private/var/folders/_k/bw14_lm517v7c65ggwq0b7gr0000gn/T/code-push-release-check-m1Vlv2"
+│  No config files with names ["lefthook" ".lefthook" ".config/lefthook"] have been found in "/private/var/folders/_k/bw14_lm517v7c65ggwq0b7gr0000gn/T/code-push-release-check-m1Vlv2"
+WARNING The recommended bump is "undefined", but is overridden with "patch".
+Release plan passed: chore: maintain tooling -> 2.0.2
+
+Test Suites: 9 passed, 9 total
+Tests:       80 passed, 80 total
+Snapshots:   0 total
+Time:        0.22 s, estimated 1 s
+Ran all test suites.

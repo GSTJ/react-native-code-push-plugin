@@ -1,0 +1,13 @@
+$ node tools/dependency-security-check.mjs && pnpm audit --audit-level high
+undici 7.30.1 rejected excessive content encodings without crashing.
+Dependency security checks passed for @xmldom/xmldom, js-yaml, nanoid and image-size.
+Expo config merge rejected prototype poisoning and preserved safe values.
+minimatch rejected own-prototype cache poisoning and preserved explicit nocase.
+Security migrations passed: deepmerge prototype controls, callable/named minimatch, bounded patterns, glob cancellation, Zod size gates and Expo schemas, FTP parser.
+glob ignore expansion limits and cross-spawn runtime/Windows parser checks passed (no Windows execution).
+minimatch 11.0.10 compiled a 16000-part wildcard path within 3 seconds.
+ws 7.5.14: normal traffic passed; ping burst terminated at 60 pending pongs.
+ws 8.23.0: normal traffic passed; ping burst terminated at 60 pending pongs.
+Expo signing rejects RSA version 1 and verifies valid signatures; Metro Terser honors source-content opt-in.
+2 vulnerabilities found
+Severity: 2 high (2 ignored)
