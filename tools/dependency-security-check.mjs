@@ -357,6 +357,22 @@ assert.equal(mm("src/index.ts", "**/*.ts"), true);
 assert.equal(mm.minimatch("src/index.ts", "**/*.ts"), true);
 assert.equal(new mm.Minimatch("**/*.ts").match("src/index.ts"), true);
 assert.equal(mm.defaults({ dot: true })(".hidden", "*"), true);
+// GHSA-3924-r96c-gp9w: an own __proto__ key must not poison cached options.
+const ownProtoOptions = JSON.parse('{"__proto__":{"nocase":true}}');
+const casePattern = "own-proto-key";
+const uppercaseFile = "OWN-PROTO-KEY";
+assert.equal(
+  new mm.Minimatch(casePattern, ownProtoOptions).match(uppercaseFile),
+  false,
+);
+assert.equal(mm(uppercaseFile, casePattern, ownProtoOptions), false);
+assert.equal(mm(uppercaseFile, casePattern), false);
+assert.equal(mm.minimatch(uppercaseFile, casePattern, ownProtoOptions), false);
+assert.equal(mm.minimatch(uppercaseFile, casePattern), false);
+assert.equal(mm(uppercaseFile, casePattern, { nocase: true }), true);
+console.log(
+  "minimatch rejected own-prototype cache poisoning and preserved explicit nocase.",
+);
 // Exercise the amplified pattern in a child so a regression cannot hang CI.
 const probe = spawnSync(
   process.execPath,
@@ -479,7 +495,7 @@ console.log(
 );
 
 // GHSA-cf2h-pxjq-68xw: compiling long wildcard paths must stay bounded.
-assert.equal(versionAt(mmPackage), "11.0.9");
+assert.equal(versionAt(mmPackage), "11.0.10");
 const wildcardProbe = spawnSync(
   process.execPath,
   [
@@ -490,7 +506,7 @@ const wildcardProbe = spawnSync(
 );
 assert.equal(wildcardProbe.status, 0, wildcardProbe.stderr?.toString());
 console.log(
-  "minimatch 11.0.9 compiled a 16000-part wildcard path within 3 seconds.",
+  "minimatch 11.0.10 compiled a 16000-part wildcard path within 3 seconds.",
 );
 
 // GHSA-37g9-w4hg-h9qr: exercise real socket writes and the installed ping handler.
