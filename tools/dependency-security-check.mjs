@@ -242,7 +242,7 @@ for (const vulnerablePackage of [
 }
 
 for (const [name, version] of [
-  ["node-forge", "1.4.3"],
+  ["node-forge", "1.4.4"],
   ["ip-address", "10.7.4"],
 ]) {
   assert.equal(versionAt(packageInStore(name, version)), version);
@@ -552,4 +552,81 @@ await Promise.all(
       });
     }
   }),
+);
+
+// Resolve the patched dependencies through Expo's signing and Metro consumers.
+const signingPackage = packageFrom(
+  expoPackage,
+  "@expo/code-signing-certificates",
+);
+const signingRequire = requireFrom(signingPackage);
+const forgePackage = packageFrom(signingPackage, "node-forge");
+assert.equal(versionAt(forgePackage), "1.4.4");
+const forge = signingRequire("node-forge");
+const signing = signingRequire("@expo/code-signing-certificates");
+const keys = signing.generateKeyPair();
+const certificate = signing.generateSelfSignedCodeSigningCertificate({
+  keyPair: keys,
+  validityNotBefore: new Date(Date.now() - 60_000),
+  validityNotAfter: new Date(Date.now() + 3_600_000),
+  commonName: "CodePush security probe",
+});
+signing.validateSelfSignedCertificate(certificate, keys);
+const message = Buffer.from('{"id":"codepush-security-probe"}');
+const signature = signing.signBufferRSASHA256AndVerify(
+  keys.privateKey,
+  certificate,
+  message,
+);
+const { verify } = await import("node:crypto");
+assert.equal(
+  verify(
+    "sha256",
+    message,
+    signing.convertKeyPairToPEM(keys).publicKeyPEM,
+    Buffer.from(signature, "base64"),
+  ),
+  true,
+);
+const invalidKey = forge.pki.privateKeyToAsn1(keys.privateKey);
+invalidKey.value[0].value = String.fromCodePoint(1);
+assert.throws(() => forge.pki.privateKeyFromAsn1(invalidKey), /two-prime/);
+const invalidPem = forge.pem.encode({
+  type: "RSA PRIVATE KEY",
+  body: forge.asn1.toDer(invalidKey).getBytes(),
+});
+assert.throws(() => forge.pki.privateKeyFromPem(invalidPem), /two-prime/);
+const minifierPackage = packageFrom(metroPackage, "metro-minify-terser");
+const terserPackage = packageFrom(minifierPackage, "terser");
+assert.equal(versionAt(terserPackage), "5.51.3");
+const { minify } = requireFrom(terserPackage)("terser");
+await Promise.all(
+  [false, true].map(async (includeSources) => {
+    const result = await minify(
+      { "input.js": "console.log(1);" },
+      {
+        sourceMap: {
+          content: {
+            version: 3,
+            sources: ["original.js"],
+            names: [],
+            mappings: "AAAA",
+            sourcesContent: ["private source"],
+          },
+          includeSources,
+        },
+      },
+    );
+    const map = JSON.parse(result.map);
+    if (includeSources) {
+      assert.ok(map.sourcesContent.includes("private source"));
+    } else {
+      assert.equal(map.sourcesContent, undefined);
+    }
+    assert.ok(result.code.includes("console.log"));
+    assert.ok(map.mappings.length > 0);
+  }),
+);
+console.log(
+  "Expo signing rejects RSA version 1 and verifies valid signatures; Metro Terser honors source-content opt-in.",
 );
