@@ -16,7 +16,7 @@ minimumReleaseAgeExclude:
   - path-scurry@3.0.0
   - basic-ftp@6.2.5
   - zod@4.6.7
-  - minimatch@11.0.9
+  - minimatch@11.0.10
   - ws@7.5.14
   - ws@8.23.0
   - cross-spawn@7.1.0
@@ -101,7 +101,8 @@ overrides:
   # Major tooling APIs are exercised by dependency-security-check and Jest.
   basic-ftp@<6.2.1: 6.2.5
   zod@<4.6.6: 4.6.7
-  minimatch@<=11.0.6: 11.0.9
+  # GHSA-3924-r96c-gp9w: own __proto__ options poisoned the matcher cache.
+  minimatch@<11.0.10: 11.0.10
   # GHSA-37g9-w4hg-h9qr: bound automatic pong buffering in Expo/Metro.
   ws@>=7 <7.5.14: 7.5.14
   ws@>=8 <8.23.0: 8.23.0
@@ -110,4 +111,4 @@ overrides:
 patchedDependencies:
   deepmerge@4.3.1: patches/deepmerge@4.3.1.patch
   image-size@1.2.1: patches/image-size@1.2.1.patch
-  minimatch@11.0.9: patches/minimatch@11.0.9.patch
+  minimatch@11.0.10: patches/minimatch@11.0.10.patch
