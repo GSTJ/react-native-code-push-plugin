@@ -37,6 +37,12 @@ const config = {
   },
   npm: {
     publish: true,
+    // Publishing goes through npm trusted publishing (OIDC), and the token
+    // only exists inside `npm publish`. release-it's pre-flight `npm whoami`
+    // runs before that, finds no credentials, and stops the release at "Not
+    // authenticated with npm". Skipping the checks is what npm and release-it
+    // both document for trusted publishing.
+    skipChecks: true,
   },
   github: {
     release: true,

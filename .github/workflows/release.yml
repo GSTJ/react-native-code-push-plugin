@@ -19,8 +19,15 @@ on:
         default: false
         type: boolean
 
+# npm trusted publishing (OIDC), no NPM_TOKEN. npm checks the run's OIDC token
+# against the trusted publisher registered for react-native-code-push-plugin on
+# npmjs.com, which names this repo and this file, `release.yml`. Renaming the
+# file breaks publishing until the trusted publisher is updated to match.
+# `id-token: write` is what lets the run mint that token, and npm attaches
+# provenance from it on its own.
 permissions:
   contents: write
+  id-token: write
   pull-requests: write
 
 jobs:
@@ -38,11 +45,26 @@ jobs:
 
       # No `registry-url` here on purpose: it writes an `.npmrc` holding a
       # literal `${NODE_AUTH_TOKEN}`, which the package-manager probes behind
-      # `cache:` choke on. The Release step below writes the token itself.
+      # `cache:` choke on. Trusted publishing needs no .npmrc either, npm
+      # reaches the default registry on its own.
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: pnpm
+
+      # Trusted publishing needs npm 11.5.1 or newer, and the npm bundled with
+      # the Node in .nvmrc is not guaranteed to be. An older npm fails the
+      # publish as unauthenticated without saying why, so swap it for the latest
+      # 11.x only when it is too old, and leave a newer one alone.
+      - name: npm for trusted publishing
+        run: |
+          set -euo pipefail
+          npm_version=$(npm --version)
+          if ! node -e 'const [a, b, c] = process.argv[1].split(".").map((p) => parseInt(p, 10)); process.exit(a > 11 || (a === 11 && (b > 5 || (b === 5 && c >= 1))) ? 0 : 1)' "$npm_version"; then
+            echo "npm $npm_version predates trusted publishing, installing the latest npm 11."
+            npm install --global "npm@^11.5.1"
+          fi
+          echo "npm $(npm --version) on Node $(node --version)"
 
       # `prepare` builds, so this already produces `build/` once.
       - run: pnpm install --frozen-lockfile
@@ -89,21 +111,20 @@ jobs:
 
       # Publishes to npm, pushes the annotated tag and creates the GitHub
       # release. The version bump commit stays local, see .release-it.mjs.
+      #
+      # No npm credentials in sight on purpose. `npm publish` swaps the run's
+      # OIDC token for a short-lived publish token itself, and release-it's
+      # `npm whoami` pre-flight, which would find nothing, is off through
+      # `npm.skipChecks`. If this fails with E404 or "not authenticated", the
+      # trusted publisher on npmjs.com is missing or names a different repo or
+      # workflow file.
       - name: Release
         id: release
         if: ${{ !inputs.dry-run && steps.plan.outputs.version != '' }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
           VERSION: ${{ steps.plan.outputs.version }}
         run: |
-          if [ -z "$NPM_TOKEN" ]; then
-            echo "::error::v$VERSION is due, but NPM_TOKEN is missing. Configure npm publishing credentials before retrying. Nothing was published or tagged."
-            exit 1
-          fi
-          npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
-          trap 'npm config delete //registry.npmjs.org/:_authToken' EXIT
-
           before=$(node -p "require('./package.json').version")
           pnpm run release --ci --increment="$VERSION"
           after=$(node -p "require('./package.json').version")
