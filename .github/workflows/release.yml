@@ -91,7 +91,9 @@ jobs:
           if [ -n "$INCREMENT" ] && [ "$INCREMENT" != "auto" ]; then
             args+=("--increment=$INCREMENT")
           fi
-          version=$(pnpm exec release-it "${args[@]}")
+          # Call the binary directly. `pnpm exec` can re-verify the install first
+          # and print its progress to stdout, which ends up in the version.
+          version=$(./node_modules/.bin/release-it "${args[@]}")
           echo "version=$version" >> "$GITHUB_OUTPUT"
           if [ -z "$version" ]; then
             echo "::notice::No new version to release. Nothing was published or tagged."
