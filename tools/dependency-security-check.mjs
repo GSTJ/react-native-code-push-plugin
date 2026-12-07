@@ -11,6 +11,7 @@ import { createRequire } from "node:module";
 import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
+import { promisify } from "node:util";
 
 const rootRequire = createRequire(import.meta.url);
 
@@ -350,7 +351,7 @@ try {
 } finally {
   rmSync(configProject, { recursive: true, force: true });
 }
-const mmPackage = packageFrom(packageInStore("glob", "7.2.3"), "minimatch");
+const mmPackage = packageFrom(packageInStore("eslint", "8.57.1"), "minimatch");
 const mm = requireFrom(mmPackage)("minimatch");
 assert.equal(typeof mm, "function");
 assert.equal(mm("src/index.ts", "**/*.ts"), true);
@@ -386,6 +387,50 @@ assert.equal(probe.status, 0, probe.stderr?.toString());
 const globPackage = packageInStore("glob", "14.0.6");
 const glob = requireFrom(globPackage)("glob");
 assert.ok(glob.globSync("src/**/*.ts").includes("src/index.ts"));
+// Exercise the actual glob 7 consumer after replacing its vulnerable walker.
+const rimrafPackage = packageInStore("rimraf", "3.0.2");
+const legacyGlob = requireFrom(rimrafPackage)("glob");
+const adapterPackage = packageFrom(rimrafPackage, "glob");
+assert.equal(
+  JSON.parse(readFileSync(adapterPackage, "utf8")).name,
+  "@code-push-plugin/glob-compat",
+);
+assert.equal(versionAt(packageFrom(adapterPackage, "glob")), "14.0.6");
+assert.equal(legacyGlob.__esModule, undefined);
+const legacyFixture = mkdtempSync(join(tmpdir(), "codepush-glob-{a,b}-"));
+try {
+  for (const name of ["b.js", "a.js", "skip.log"])
+    writeFileSync(join(legacyFixture, name), "");
+  const options = {
+    cwd: legacyFixture,
+    root: legacyFixture,
+    ignore: "/skip.log",
+  };
+  assert.deepEqual(legacyGlob.sync("*", options), ["a.js", "b.js"]);
+  const files = await promisify(legacyGlob)("*", options);
+  assert.deepEqual(files, ["a.js", "b.js"]);
+  assert.deepEqual(
+    legacyGlob.sync("*.css", { cwd: legacyFixture, nonull: true }),
+    ["*.css"],
+  );
+  assert.equal(legacyGlob.hasMagic("a{b,c}"), true);
+  assert.equal(legacyGlob.hasMagic("plain.js"), false);
+} finally {
+  rmSync(legacyFixture, { recursive: true, force: true });
+}
+const rimrafFixture = mkdtempSync(join(tmpdir(), "codepush-rimraf-"));
+try {
+  for (const name of ["a.js", "keep.log"])
+    writeFileSync(join(rimrafFixture, name), "");
+  const rimraf = requireFrom(rimrafPackage)("rimraf");
+  rimraf.sync(join(rimrafFixture, "*.js"));
+  assert.deepEqual(readdirSync(rimrafFixture), ["keep.log"]);
+} finally {
+  rmSync(rimrafFixture, { recursive: true, force: true });
+}
+console.log(
+  "glob 7 consumer uses patched walker; callback, sync, braces and rimraf controls passed.",
+);
 const controller = new AbortController();
 controller.abort(new Error("security probe cancelled"));
 await assert.rejects(
@@ -457,7 +502,7 @@ assert.ok(
     .globSync("src/**/*.ts", { ignore: "**/__tests__/**" })
     .includes("src/index.ts"),
 );
-const crossSpawnPackage = packageInStore("cross-spawn", "7.1.0");
+const crossSpawnPackage = packageInStore("cross-spawn", "7.1.2");
 const crossSpawn = requireFrom(crossSpawnPackage)("cross-spawn");
 const spawned = crossSpawn.sync(
   process.execPath,
@@ -476,7 +521,7 @@ const windowsParserProbe = spawnSync(
   const assert = require('node:assert/strict');
   Object.defineProperty(process, 'platform', { value: 'win32' });
   const parse = require(${JSON.stringify(windowsParserPath)});
-  for (const command of ['tool.cmd', 'tool.cmd. ', 'tool.bat']) {
+  for (const command of ['tool.cmd', 'tool.cmd. ', 'tool.bat', '"tool.bat"', 'tool.cmd\\t']) {
     const parsed = parse(command, ['safe argument', '%PATH%', '!PATH!']);
     assert.deepEqual(parsed.args.slice(0, 5), ['/d', '/e:on', '/v:off', '/s', '/c']);
     assert.ok(parsed.args[5].includes('%%cd:~,%PATH%%cd:~,%'));
@@ -485,6 +530,8 @@ const windowsParserProbe = spawnSync(
       assert.throws(() => parse(command, [arg]), TypeError);
     }
   }
+  assert.deepEqual(parse('"tool.bat"', ['safe argument', '%PATH%']).args,
+    parse('tool.bat', ['safe argument', '%PATH%']).args);
 `,
   ],
   { encoding: "utf8", timeout: 3000 },
