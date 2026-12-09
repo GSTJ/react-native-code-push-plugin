@@ -1,5 +1,33 @@
 # Changelog
 
+## [2.0.2](https://github.com/GSTJ/react-native-code-push-plugin/compare/v2.0.1...v2.0.2) (2026-12-07)
+
+### Bug Fixes
+
+* **deps:** bump source-map-js, compression and tinypool ([#52](https://github.com/GSTJ/react-native-code-push-plugin/issues/52)) ([e414adf](https://github.com/GSTJ/react-native-code-push-plugin/commit/e414adf5d107d0aaa97921e8cd1b74375f99c9e8))
+* **deps:** override shell-quote to 1.11.0 ([#51](https://github.com/GSTJ/react-native-code-push-plugin/issues/51)) ([339649e](https://github.com/GSTJ/react-native-code-push-plugin/commit/339649e8f33b5df0effd2fe6615e93a00528e74b))
+* preserve Kotlin trailing commas in ReactHost calls ([#59](https://github.com/GSTJ/react-native-code-push-plugin/issues/59)) ([9ab8a91](https://github.com/GSTJ/react-native-code-push-plugin/commit/9ab8a913d1d394a3708a1cfdf6b65ba466cbfcbb))
+
+### Build System
+
+* **deps:** fix cross-spawn and glob security advisories ([#61](https://github.com/GSTJ/react-native-code-push-plugin/issues/61)) ([646bd1b](https://github.com/GSTJ/react-native-code-push-plugin/commit/646bd1bc5b42be9539ff1a85c3322dc387c7faa6))
+* **deps:** patch cross-spawn and legacy glob advisories ([#66](https://github.com/GSTJ/react-native-code-push-plugin/issues/66)) ([5a2487b](https://github.com/GSTJ/react-native-code-push-plugin/commit/5a2487bbeb4f28ebed3edbabe116f94379fb64d1))
+* **deps:** patch Forge RSA parsing and Terser source maps ([#64](https://github.com/GSTJ/react-native-code-push-plugin/issues/64)) ([130bc71](https://github.com/GSTJ/react-native-code-push-plugin/commit/130bc7102f836da1060b416fc9d6dac4f1ede3bb))
+* **deps:** patch node-forge TLS and HTTP parser advisories ([#58](https://github.com/GSTJ/react-native-code-push-plugin/issues/58)) ([04bb339](https://github.com/GSTJ/react-native-code-push-plugin/commit/04bb33963ffa7955b204a2484af4c1425f5723c4))
+* **deps:** patch undici and development tooling advisories ([57ca25a](https://github.com/GSTJ/react-native-code-push-plugin/commit/57ca25a0a4f1875d0462230c6854cf7c1c6bdc25))
+* **deps:** remediate remaining tooling advisories ([b267a3a](https://github.com/GSTJ/react-native-code-push-plugin/commit/b267a3afb415df36bd774757077a17d9503434c4))
+
+### Chores
+
+* **deps:** bump ip-address to 10.5.1+ via scoped override ([#48](https://github.com/GSTJ/react-native-code-push-plugin/issues/48)) ([2ba6881](https://github.com/GSTJ/react-native-code-push-plugin/commit/2ba68817210248981a751852bbb3445ce580d2fb))
+* **deps:** bump undici and brace-expansion past advisories ([#49](https://github.com/GSTJ/react-native-code-push-plugin/issues/49)) ([d39ac95](https://github.com/GSTJ/react-native-code-push-plugin/commit/d39ac95cdc5388fff40c3fef93b7c9fe1e6280e0))
+* **deps:** fix minimatch options cache poisoning ([#63](https://github.com/GSTJ/react-native-code-push-plugin/issues/63)) ([a9d3f32](https://github.com/GSTJ/react-native-code-push-plugin/commit/a9d3f322f629c1dfa9ca1dd7f18b795d4356d0a2))
+* **deps:** patch minimatch and ws development tooling ([#62](https://github.com/GSTJ/react-native-code-push-plugin/issues/62)) ([8057d47](https://github.com/GSTJ/react-native-code-push-plugin/commit/8057d470ce34484bd9e662eff8d3ff7fa6c6b1bd))
+
+### Documentation
+
+* link the author's apps at the end of the README ([#53](https://github.com/GSTJ/react-native-code-push-plugin/issues/53)) ([dd65073](https://github.com/GSTJ/react-native-code-push-plugin/commit/dd65073f15a0af328f0db07489626c7a51c46554))
+
 ## [2.0.1](https://github.com/GSTJ/react-native-code-push-plugin/compare/v2.0.0...v2.0.1) (2026-09-21)
 
 ### Bug Fixes
