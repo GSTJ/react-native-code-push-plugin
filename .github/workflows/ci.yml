@@ -17,7 +17,7 @@ jobs:
     # Install, lint, format and typecheck are the shared workflow's; node comes
     # from .nvmrc and pnpm from the `packageManager` field.
     #
-    # `@v1` is the moving major tag, so a fix in the shared workflow lands here
+    # `@v2` is the moving major tag, so a fix in the shared workflow lands here
     # on the next run. Never `@main`: an unreviewed merge there would rerun
     # every consumer's CI.
     uses: GSTJ/magic/.github/workflows/ci.yml@v2

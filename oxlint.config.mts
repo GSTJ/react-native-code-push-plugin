@@ -1,5 +1,5 @@
 import { extendConfig } from "magic-oxlint-config";
-import base from "magic-oxlint-config/base";
+import { base } from "magic-oxlint-config/base";
 
 // `extendConfig` flattens the preset into a single config rather than going
 // through oxlint's `extends`, which is the only other supported shape and
