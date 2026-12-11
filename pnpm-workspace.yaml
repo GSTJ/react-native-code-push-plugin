@@ -11,6 +11,8 @@ audit:
     - GHSA-gcqx-w48m-w2h4
 minimumReleaseAge: 20160
 minimumReleaseAgeExclude:
+  - magic-oxlint-config@3.0.2
+  - magic-oxlint-plugin@1.2.6
   # Required by the glob/minimatch security releases.
   - "@isaacs/nonrecursive-glob-match@1.0.3"
   - path-scurry@3.0.0

@@ -48,10 +48,10 @@
     "jest": "^30.5.2",
     "magic-codemods": "^1.1.0",
     "magic-oxfmt-config": "^1.2.0",
-    "magic-oxlint-config": "^1.2.0",
+    "magic-oxlint-config": "^3.0.2",
     "magic-tsconfig": "^1.2.0",
     "oxfmt": "0.60.0",
-    "oxlint": "1.75.0",
+    "oxlint": "1.83.0",
     "release-it": "^21.0.0",
     "typescript": "^5.9.3"
   },

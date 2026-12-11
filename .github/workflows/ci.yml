@@ -20,7 +20,7 @@ jobs:
     # `@v1` is the moving major tag, so a fix in the shared workflow lands here
     # on the next run. Never `@main`: an unreviewed merge there would rerun
     # every consumer's CI.
-    uses: GSTJ/magic/.github/workflows/ci.yml@v1
+    uses: GSTJ/magic/.github/workflows/ci.yml@v2
     with:
       build-command: pnpm run build
       test-command: pnpm run test
