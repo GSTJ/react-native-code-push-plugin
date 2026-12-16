@@ -677,3 +677,33 @@ await Promise.all(
 console.log(
   "Expo signing rejects RSA version 1 and verifies valid signatures; Metro Terser honors source-content opt-in.",
 );
+
+// GHSA-rfgr-cjwv-66j6: both installed semver majors must reject long range
+// prefixes without blocking the build/release process. Keep normal range
+// semantics as controls, and isolate the synchronous parser behind a timeout.
+for (const version of ["6.3.2", "7.8.6"]) {
+  const semverPackage = packageInStore("semver", version);
+  const rangeProbe = spawnSync(
+    process.execPath,
+    [
+      "-e",
+      `const assert = require("node:assert/strict");
+       const semver = require(${JSON.stringify(dirname(semverPackage))});
+       for (const prefix of ["v", "="]) {
+         assert.equal(semver.validRange(prefix.repeat(128_000) + "!"), null);
+       }
+       assert.equal(semver.satisfies("1.5.0", ">= 1.2.3 < 2"), true);
+       assert.equal(semver.satisfies("2.0.0", ">= 1.2.3 < 2"), false);
+       assert.equal(semver.satisfies("1.9.0", "^1.2.3"), true);`,
+    ],
+    { encoding: "utf8", timeout: 3_000, killSignal: "SIGKILL" },
+  );
+  assert.equal(
+    rangeProbe.status,
+    0,
+    `semver ${version}: ${rangeProbe.error?.message || rangeProbe.stderr}`,
+  );
+}
+console.log(
+  "semver 6.3.2 and 7.8.6 reject 128k range prefixes; valid and excluded range controls passed.",
+);
