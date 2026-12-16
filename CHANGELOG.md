@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.0.3](https://github.com/GSTJ/react-native-code-push-plugin/compare/v2.0.2...v2.0.3) (2026-12-16)
+
+### Build System
+
+* **deps:** patch semver range parsing ReDoS ([#70](https://github.com/GSTJ/react-native-code-push-plugin/issues/70)) ([ab1aa84](https://github.com/GSTJ/react-native-code-push-plugin/commit/ab1aa8408df7d21a301ba37ccd174e669036094d))
+
+### Chores
+
+* update Magic lint dependencies ([#69](https://github.com/GSTJ/react-native-code-push-plugin/issues/69)) ([4bc3d52](https://github.com/GSTJ/react-native-code-push-plugin/commit/4bc3d52c44f7311548374f67f8c29bab0abbaf12))
+
 ## [2.0.2](https://github.com/GSTJ/react-native-code-push-plugin/compare/v2.0.1...v2.0.2) (2026-12-07)
 
 ### Bug Fixes
