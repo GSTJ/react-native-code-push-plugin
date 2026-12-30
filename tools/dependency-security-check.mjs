@@ -243,7 +243,7 @@ for (const vulnerablePackage of [
 }
 
 for (const [name, version] of [
-  ["node-forge", "1.4.4"],
+  ["node-forge", "1.5.0"],
   ["ip-address", "10.7.4"],
 ]) {
   assert.equal(versionAt(packageInStore(name, version)), version);
@@ -542,7 +542,7 @@ console.log(
 );
 
 // GHSA-cf2h-pxjq-68xw: compiling long wildcard paths must stay bounded.
-assert.equal(versionAt(mmPackage), "11.0.10");
+assert.equal(versionAt(mmPackage), "11.0.25");
 const wildcardProbe = spawnSync(
   process.execPath,
   [
@@ -553,7 +553,7 @@ const wildcardProbe = spawnSync(
 );
 assert.equal(wildcardProbe.status, 0, wildcardProbe.stderr?.toString());
 console.log(
-  "minimatch 11.0.10 compiled a 16000-part wildcard path within 3 seconds.",
+  "minimatch 11.0.25 compiled a 16000-part wildcard path within 3 seconds.",
 );
 
 // GHSA-37g9-w4hg-h9qr: exercise real socket writes and the installed ping handler.
@@ -608,7 +608,7 @@ const signingPackage = packageFrom(
 );
 const signingRequire = requireFrom(signingPackage);
 const forgePackage = packageFrom(signingPackage, "node-forge");
-assert.equal(versionAt(forgePackage), "1.4.4");
+assert.equal(versionAt(forgePackage), "1.5.0");
 const forge = signingRequire("node-forge");
 const signing = signingRequire("@expo/code-signing-certificates");
 const keys = signing.generateKeyPair();
