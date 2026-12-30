@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.0.4](https://github.com/GSTJ/react-native-code-push-plugin/compare/v2.0.3...v2.0.4) (2026-12-30)
+
+### Build System
+
+* **deps:** patch node-forge and minimatch in Expo and ESLint tooling ([#72](https://github.com/GSTJ/react-native-code-push-plugin/issues/72)) ([f5be75c](https://github.com/GSTJ/react-native-code-push-plugin/commit/f5be75ccdfe4bd2930bb78f905a621b9979dd74b))
+
 ## [2.0.3](https://github.com/GSTJ/react-native-code-push-plugin/compare/v2.0.2...v2.0.3) (2026-12-16)
 
 ### Build System
